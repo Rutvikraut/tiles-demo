@@ -21,7 +21,7 @@
 	<definition name="addUser" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/layout/addUser.jsp"/>
 	</definition>
-	<definition name="error" extends="baseLayout">
-		<put-attribute name="body" value="/WEB-INF/jsp/layout/error.jsp"/>
+	<definition name="editUser" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/editUser.jsp"/>
 	</definition>
 </tiles-definitions>

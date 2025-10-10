@@ -14,8 +14,21 @@
         <action name="user" class="com.example.action.UserAction" method="execute">
             <result name="success" type="tiles">userLayout</result>
         </action>
-        <action name="addUser" class="com.example.action.UserAction" method="addUser">
+        <action name="showForm" class="com.example.action.UserAction" method="showForm">
             <result name="success" type="tiles">addUser</result>
+        </action>
+        <action name="addUser" class="com.example.action.UserAction" method="addUser">
+            <result name="success" type="redirectAction">user</result>
+        </action>
+        
+        <action name="delete" class="com.example.action.UserAction" method="deleteUser">
+            <result name="success" type="redirectAction">user</result>
+        </action>
+        <action name="edit" class="com.example.action.UserAction" method="getUser">
+            <result name="success" type="tiles">editUser</result>
+        </action>
+        <action name="update" class="com.example.action.UserAction" method="updateUser">
+            <result name="success" type="redirectAction">user</result>
         </action>
     </package>
     

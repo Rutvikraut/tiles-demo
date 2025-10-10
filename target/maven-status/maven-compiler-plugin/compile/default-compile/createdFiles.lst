@@ -1,3 +1,5 @@
 com\example\action\HomeAction.class
+com\example\dao\UserDao.class
 com\example\model\User.class
+com\example\utils\DBUtil.class
 com\example\action\UserAction.class
