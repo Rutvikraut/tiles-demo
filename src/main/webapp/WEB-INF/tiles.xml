@@ -13,4 +13,15 @@
 	<definition name="home" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/home.jsp"/>
 	</definition>
+	
+	<definition name="userLayout" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/user.jsp"/>
+	</definition>
+	
+	<definition name="addUser" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/addUser.jsp"/>
+	</definition>
+	<definition name="error" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/error.jsp"/>
+	</definition>
 </tiles-definitions>
