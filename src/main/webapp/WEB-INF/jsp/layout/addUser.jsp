@@ -11,7 +11,7 @@
         font-family: "Segoe UI", Arial, sans-serif;
         background: #f0f4f8;
         margin: 0;
-        padding: 2em;
+        
     }
 
     h2 {
@@ -100,9 +100,7 @@
         font-weight: bold;
     }
 
-    .link-container a:hover {
-        text-decoration: underline;
-    }
+    
 </style>
 </head>
 
@@ -112,9 +110,9 @@
     <h2>Add New User</h2>
 
     <s:form action="addUser" method="post">
-        <s:textfield name="name" label="Name"/>
-        <s:textfield name="email" label="Email"/>
-        <s:textfield name="age" label="Age" value=""/>
+        <s:textfield name="name" label="Name" required="true"/>
+        <s:textfield name="email" label="Email" required="true"/>
+        <s:textfield name="age" label="Age" value="" required="true"/>
         <s:submit value="Add User" cssClass="blue-btn submit-btn"/>
     </s:form>
 
@@ -123,6 +121,7 @@
         <s:a href="home.action" cssClass="blue-btn">Go to Home</s:a>
     </div>
 </div>
+
 
 </body>
 </html>

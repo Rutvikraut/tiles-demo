@@ -61,9 +61,15 @@ public class UserAction extends ActionSupport implements SessionAware {
 //        session.put("userDetails", userDetails);
 //        System.out.println("Getting Called from addUser() ----------------------------------");
 		
+		User existingUser = dao.getUser(email);
+		if(existingUser!=null) {
+			return ERROR;
+		}
 		User user = new User(name,email,age);
 		dao.addUser(user);
 		System.out.println("Adding user to DB ----------------------------------");
+		
+		
 		return SUCCESS;
 	}
 	

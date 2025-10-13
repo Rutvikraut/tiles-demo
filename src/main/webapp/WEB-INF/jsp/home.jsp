@@ -4,6 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <title>Home - Struts 6.4 + Tiles Example</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+        $(document).ready(function() {
+            console.log("jQuery loaded successfully!");
+            
+           
+        });
+    </script>
 
 <style>
     body {

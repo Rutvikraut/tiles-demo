@@ -17,9 +17,11 @@
         </action>
         <action name="showForm" class="com.example.action.UserAction" method="showForm">
             <result name="success" type="tiles">addUser</result>
+            
         </action>
         <action name="addUser" class="com.example.action.UserAction" method="addUser">
             <result name="success" type="redirectAction">user</result>
+            <result name="error" type="tiles">userExistError</result>
         </action>
         
         <action name="delete" class="com.example.action.UserAction" method="deleteUser">

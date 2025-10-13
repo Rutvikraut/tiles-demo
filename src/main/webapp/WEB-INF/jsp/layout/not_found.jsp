@@ -12,7 +12,8 @@
 		height:100%;
 		text-align:center;
 		display:flex;
-		flex-direction:column
+		flex-direction:column;
+		margin:0
 	}
 	
 	.add-btn{
