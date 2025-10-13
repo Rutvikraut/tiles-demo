@@ -5,7 +5,7 @@
 <s:form action="update">
 
 
-	<s:hidden name = "originalEmail" value="email"/>
+	<s:hidden name = "originalEmail" value="%{email}"/>
 	
     <s:textfield name="name" label="Name" />
     

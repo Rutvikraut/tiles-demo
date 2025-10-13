@@ -17,6 +17,9 @@
 	<definition name="userLayout" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/layout/user.jsp"/>
 	</definition>
+	<definition name="error" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/not_found.jsp"/>
+	</definition>
 	
 	<definition name="addUser" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/layout/addUser.jsp"/>

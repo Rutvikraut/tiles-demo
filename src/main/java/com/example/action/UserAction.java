@@ -38,7 +38,12 @@ public class UserAction extends ActionSupport implements SessionAware {
 		
 		userDetails=dao.getAllUsers();
 		
-		return SUCCESS;
+		if(userDetails !=null && userDetails.size() >0) {
+			return SUCCESS;
+		}else {
+			return ERROR;
+		}
+		
 	}
 	
 	public String showForm() {
