@@ -1,17 +1,28 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Home - Struts 6.4 + Tiles Example</title>
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script>
-        $(document).ready(function() {
-            console.log("jQuery loaded successfully!");
-            
-           
-        });
-    </script>
+    $(document).ready(function() {
+        console.log("jQuery loaded successfully!");
+
+        // Print role from session in browser console
+        var role = "${sessionScope.role}";
+        console.log("Current Role:", role);
+
+        // Optional: check if role is empty or undefined
+        if (!role) {
+            console.warn("No role found in session!");
+        }
+    });
+</script>
+
 
 <style>
     body {
@@ -64,8 +75,15 @@
 <body>
     <h3>Welcome to the Struts 6.4 + Tiles Example!</h3>
     <p>This is the home page content.</p>
-
+    <%--
     <a href="user.action" class="btn">Get User Details</a>
     <a href="showForm.action" class="btn">Add User</a>
+     --%>
+    
+    <c:if test="${sessionScope.role == 'ADMIN'}">
+        <a href="user.action" class="btn">Get User Details</a>
+        <a href="showForm.action" class="btn">Add User</a>
+    </c:if>
+    <a href="myDetails.action" class="btn">My Details</a>
 </body>
 </html>

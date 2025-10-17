@@ -42,6 +42,8 @@
         <div class="nav-links">
             <a href="home.action">Home</a>
             <a href="user.action">Users</a>
+            
+            <a href="logOut.action">LogOut</a>
         </div>
     </div>
 </body>

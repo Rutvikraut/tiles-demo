@@ -13,9 +13,21 @@
 	<definition name="home" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/home.jsp"/>
 	</definition>
-	
+	<definition name="loginLayout" template="/WEB-INF/jsp/layout/loginLayout.jsp">
+    <put-attribute name="body" value=""/>
+</definition>
+
+<definition name="login" extends="loginLayout">
+    <put-attribute name="body" value="/WEB-INF/jsp/layout/login.jsp"/>
+</definition>
 	<definition name="userLayout" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/layout/user.jsp"/>
+	</definition>
+	<definition name="error" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/not_found.jsp"/>
+	</definition>
+	<definition name="userExistError" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/user_exist.jsp"/>
 	</definition>
 	
 	<definition name="addUser" extends="baseLayout">
@@ -23,5 +35,8 @@
 	</definition>
 	<definition name="editUser" extends="baseLayout">
 		<put-attribute name="body" value="/WEB-INF/jsp/layout/editUser.jsp"/>
+	</definition>
+	<definition name="myDetails" extends="baseLayout">
+		<put-attribute name="body" value="/WEB-INF/jsp/layout/myDetails.jsp"/>
 	</definition>
 </tiles-definitions>

@@ -18,6 +18,8 @@ public class UserAction extends ActionSupport implements SessionAware {
 	private String name;
 	private String email;
 	private int age;
+	private String password;
+	private String role;
 	private String originalEmail;
 	private UserDao dao = new UserDao();
 	
@@ -34,11 +36,19 @@ public class UserAction extends ActionSupport implements SessionAware {
 //			userDetails.add(new User("Rushi", "Rushi@gmail.com", 23));
 //			session.put("userDetails", userDetails);
 //		}
+		
 		System.out.println("Getting Called from execute ----------------------------------");
+		String token = (String) session.get("token");
+		System.out.println(token);
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
 		
-		userDetails=dao.getAllUsers();
+		userDetails=dao.getAllUsers(token);
 		
-		if(userDetails !=null && userDetails.size() >0) {
+		if(userDetails !=null && !userDetails.isEmpty()) {
 			return SUCCESS;
 		}else {
 			return ERROR;
@@ -60,13 +70,13 @@ public class UserAction extends ActionSupport implements SessionAware {
 //        userDetails.add(new User(name, email, age));
 //        session.put("userDetails", userDetails);
 //        System.out.println("Getting Called from addUser() ----------------------------------");
-		
+		String token = (String) session.get("token");
 		User existingUser = dao.getUser(email);
 		if(existingUser!=null) {
 			return ERROR;
 		}
-		User user = new User(name,email,age);
-		dao.addUser(user);
+		User user = new User(name,email,age,"USER",password);
+		dao.addUser(user,token);
 		System.out.println("Adding user to DB ----------------------------------");
 		
 		
@@ -74,37 +84,75 @@ public class UserAction extends ActionSupport implements SessionAware {
 	}
 	
 	public String getUser() {
-		User user = dao.getUser(email);
-		
-		this.originalEmail = user.getEmail();
-		if(user !=null) {
-			this.name = user.getName();
-			this.email = user.getEmail();
-			this.age = user.getAge();
-		}
-		return SUCCESS;
+		String email = (String) session.get("loggedInUser");
+	    User user = dao.getUser(email); // fetch user from DAO
+
+	    if (user != null) {
+	        this.originalEmail = user.getEmail();
+	        this.name = user.getName();
+	        this.email = user.getEmail();
+	        this.age = user.getAge();
+	        return SUCCESS;
+	    } else {
+	        addActionError("User not found for email: " + email);
+	        return ERROR;
+	    }
 	}
+
 	
 	public String updateUser() {
 		System.out.println("Updating user. Old Email: " + this.originalEmail + 
                 ", New Email: " + this.email);
 
-		
+		String token = (String) session.get("token");
 		User user = new User(this.name,this.email,this.age);
-		dao.updateUser(user,this.originalEmail);
+		dao.updateUser(user,this.originalEmail,token);
 		return SUCCESS;
 	}
 	
 	public String deleteUser() {
 		System.out.println("Deleting user "+this.email+" -------------------------------");
+		String token = (String) session.get("token");
 		
-		dao.deleteUser(this.email);
+		dao.deleteUser(this.email,token);
 		
 		return SUCCESS;
 	}
 	
 	public List<User> getUserDetails() {
 		return userDetails;
+	}
+	
+	public String showLogin() {
+	    return SUCCESS;
+	}
+	
+	public String loginUser() {
+	    System.out.println("Attempting login for: " + email);
+	    String token = dao.login(email, password);
+	    if (token!=null) {
+	    	session.put("token", token);
+	        session.put("loggedInUser", email);
+	        
+	        User user = dao.getUser(email);
+	        System.out.println(user.getRole());
+	        if (user != null && user.getRole() != null) {
+	        	
+	            session.put("role", user.getRole());
+	            System.out.println("User role set in session: " + user.getRole());
+	        } else {
+	            System.out.println("No role found for user.");
+	        }
+	        return SUCCESS;
+	    } else {
+	        addActionError("Invalid credentials!");
+	        return ERROR;
+	    }
+	}
+	
+	public String logOut() {
+		session.clear();
+		return LOGIN;
 	}
 	
 	public String getName() {
@@ -131,6 +179,14 @@ public class UserAction extends ActionSupport implements SessionAware {
 		this.age = age;
 	}
 	
+	public String getRole() {
+	    return role;
+	}
+	
+	public void setRole(String role) {
+	    this.role = role;
+	}
+	
 
 	public String getOriginalEmail() {
 		return originalEmail;
@@ -144,6 +200,14 @@ public class UserAction extends ActionSupport implements SessionAware {
 	public void withSession(Map<String, Object> session) {
 		this.session = session;
 		
+	}
+	
+	public String getPassword() {
+	    return password;
+	}
+
+	public void setPassword(String password) {
+	    this.password = password;
 	}
 	
 	

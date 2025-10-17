@@ -6,7 +6,7 @@ public class HomeAction extends ActionSupport {
 	
 	@Override
 	public String execute() {
-		// TODO Auto-generated method stub
+		
 		return SUCCESS;
 	}
 }

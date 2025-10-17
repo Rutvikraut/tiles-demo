@@ -113,6 +113,7 @@
         <s:textfield name="name" label="Name" required="true"/>
         <s:textfield name="email" label="Email" required="true"/>
         <s:textfield name="age" label="Age" value="" required="true"/>
+        <s:textfield name="password" label="Password" value="" required="true"/>
         <s:submit value="Add User" cssClass="blue-btn submit-btn"/>
     </s:form>
 
