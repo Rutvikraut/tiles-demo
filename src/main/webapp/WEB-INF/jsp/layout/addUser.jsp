@@ -4,6 +4,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="refresh" content="600;url=showLogin.action">
 <title>Add New User</title>
 
 <style>
@@ -41,7 +42,7 @@
     }
     
 
-    input[type="text"] {
+    input[type="text"],input[type="number"],input[type="password"] {
         width: 100%;
         padding: 0.6em;
         margin-top: 0.3em;
@@ -100,7 +101,12 @@
         font-weight: bold;
     }
 
-    
+    .error-message {
+            color: red;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        
 </style>
 </head>
 
@@ -112,9 +118,18 @@
     <s:form action="addUser" method="post">
         <s:textfield name="name" label="Name" required="true"/>
         <s:textfield name="email" label="Email" required="true"/>
-        <s:textfield name="age" label="Age" value="" required="true"/>
-        <s:textfield name="password" label="Password" value="" required="true"/>
+        <s:textfield name="age" label="Age" value="" required="true">
+	        <s:param name="type">number</s:param>
+	    </s:textfield>
+        <s:textfield name="password" label="Password" value="" required="true">
+        	<s:param name="type">password</s:param>
+        </s:textfield>
         <s:submit value="Add User" cssClass="blue-btn submit-btn"/>
+    <s:if test="hasActionErrors()">
+            <div class="error-message">
+                <s:actionerror />
+            </div>
+        </s:if>
     </s:form>
 
     <div class="link-container">

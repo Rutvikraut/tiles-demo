@@ -5,17 +5,12 @@
     <meta charset="UTF-8">
     <title>User Login</title>
     <style>
-        /* Full page background */
         
-
-        /* Login card */
-        
-
-        /* Title */
         h2 {
             margin-bottom: 30px;
             color: #004080;
             font-size: 26px;
+            text-align:center;
         }
 
         /* Form fields */
@@ -75,14 +70,14 @@
     </style>
 </head>
 <body>
-    <div class="login-container">
+    <div>
         <h2>User Login</h2>
         <s:form action="loginUser" method="post">
             <div class="form-field">
                 <s:textfield name="email" label="Email" cssClass="input-field"/>
             </div>
             <div class="form-field">
-                <s:password name="password" label="Password" cssClass="input-field"/>
+                <s:password name="password" label="Password" cssClass="input-field" autocomplete="new-password"/>
             </div>
             <div class="form-field">
                 <s:submit value="Login" cssClass="btn-login"/>

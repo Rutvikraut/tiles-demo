@@ -10,6 +10,7 @@
     <package name="default" namespace="/" extends="struts-default, tiles-default">
         <action name="home" class="com.example.action.HomeAction">
             <result name="success" type="tiles">home</result>
+            <result name="login" type="redirectAction">showLogin</result>
         </action>
         <action name="user" class="com.example.action.UserAction" method="execute">
             <result name="success" type="tiles">userLayout</result>
@@ -18,20 +19,26 @@
         </action>
         <action name="showForm" class="com.example.action.UserAction" method="showForm">
             <result name="success" type="tiles">addUser</result>
+            <result name="login" type="redirectAction">showLogin</result>
         </action>
         <action name="addUser" class="com.example.action.UserAction" method="addUser">
             <result name="success" type="redirectAction">user</result>
             <result name="error" type="tiles">userExistError</result>
+            <result name="input" type="tiles">addUser</result>
+            <result name="login" type="redirectAction">showLogin</result>
         </action>
         
         <action name="delete" class="com.example.action.UserAction" method="deleteUser">
             <result name="success" type="redirectAction">user</result>
+            <result name="login" type="redirectAction">showLogin</result>
         </action>
         <action name="edit" class="com.example.action.UserAction" method="getUser">
             <result name="success" type="tiles">editUser</result>
+            <result name="login" type="redirectAction">showLogin</result>
         </action>
         <action name="update" class="com.example.action.UserAction" method="updateUser">
             <result name="success" type="redirectAction">user</result>
+            <result name="login" type="redirectAction">showLogin</result>
         </action>
         
         <action name="showLogin" class="com.example.action.UserAction" method="showLogin">
@@ -42,8 +49,9 @@
 		    <result name="success" type="redirectAction">home</result>
 		    <result name="error" type="tiles">login</result>
 		</action>
-		<action name="myDetails" class="com.example.action.UserAction" method="getUser">
+		<action name="myDetails" class="com.example.action.UserAction" method="getMyDetails">
 		    <result name="success" type="tiles">myDetails</result>
+		    <result name="login" type="redirectAction">showLogin</result>
 		    <result name="error" type="tiles">login</result>
 		</action>
 		

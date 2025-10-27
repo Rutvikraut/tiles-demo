@@ -73,8 +73,13 @@
 </head>
 
 <body>
-    <h3>Welcome to the Struts 6.4 + Tiles Example!</h3>
-    <p>This is the home page content.</p>
+    <h3>Welcome to the Struts 6.4 application!</h3>
+    <c:if test="${sessionScope.role == 'ADMIN'}">
+    	<p>This is the admin page content.</p>
+    </c:if>
+    <c:if test="${sessionScope.role == 'USER'}">
+    	<p>This is the user page content.</p>
+    </c:if>
     <%--
     <a href="user.action" class="btn">Get User Details</a>
     <a href="showForm.action" class="btn">Add User</a>

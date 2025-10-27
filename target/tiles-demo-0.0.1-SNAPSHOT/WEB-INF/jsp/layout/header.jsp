@@ -40,8 +40,8 @@
         <h2>My Application Header</h2>
 
         <div class="nav-links">
-            <a href="home.action">Home</a>
-            <a href="user.action">Users</a>
+            <a href="home.action">Home</a>            
+            <a href="logOut.action">LogOut</a>
         </div>
     </div>
 </body>

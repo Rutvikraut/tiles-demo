@@ -58,6 +58,12 @@ public class UserAction extends ActionSupport implements SessionAware {
 	
 	public String showForm() {
 		System.out.println("Getting called from showForm()------------------------");
+		String token = (String) session.get("token");
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
 		return SUCCESS;
 	}
 	
@@ -71,9 +77,15 @@ public class UserAction extends ActionSupport implements SessionAware {
 //        session.put("userDetails", userDetails);
 //        System.out.println("Getting Called from addUser() ----------------------------------");
 		String token = (String) session.get("token");
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
 		User existingUser = dao.getUser(email);
 		if(existingUser!=null) {
-			return ERROR;
+			addActionError("User Already Exist. Try adding new user");
+			return INPUT;
 		}
 		User user = new User(name,email,age,"USER",password);
 		dao.addUser(user,token);
@@ -83,9 +95,39 @@ public class UserAction extends ActionSupport implements SessionAware {
 		return SUCCESS;
 	}
 	
-	public String getUser() {
+	public String getMyDetails() {
 		String email = (String) session.get("loggedInUser");
 	    User user = dao.getUser(email); // fetch user from DAO
+	    String token = (String) session.get("token");
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
+
+	    if (user != null) {
+	        this.originalEmail = user.getEmail();
+	        this.name = user.getName();
+	        this.email = user.getEmail();
+	        this.age = user.getAge();
+	        return SUCCESS;
+	    } else {
+	        addActionError("User not found for email: " + email);
+	        return ERROR;
+	    }
+	}
+	
+	
+	
+	public String getUser() {
+//		String email = (String) session.get("loggedInUser");
+		String token = (String) session.get("token");
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
+	    User user = dao.getUser(this.email); // fetch user from DAO
 
 	    if (user != null) {
 	        this.originalEmail = user.getEmail();
@@ -105,7 +147,13 @@ public class UserAction extends ActionSupport implements SessionAware {
                 ", New Email: " + this.email);
 
 		String token = (String) session.get("token");
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
 		User user = new User(this.name,this.email,this.age);
+		System.out.println("User : "+user);
 		dao.updateUser(user,this.originalEmail,token);
 		return SUCCESS;
 	}
@@ -114,6 +162,11 @@ public class UserAction extends ActionSupport implements SessionAware {
 		System.out.println("Deleting user "+this.email+" -------------------------------");
 		String token = (String) session.get("token");
 		
+		if(token==null) {
+			System.out.println("Session Expired");
+			addActionError("Session expired. Please login again.");
+			return LOGIN;
+		}
 		dao.deleteUser(this.email,token);
 		
 		return SUCCESS;
